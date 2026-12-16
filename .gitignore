@@ -1,0 +1,15 @@
+# 虚拟环境不传（81MB，且与操作系统绑定）
+.venv/
+venv/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 密钥永远不要进仓库
+.env
+.env.*
+
+# macOS
+.DS_Store
