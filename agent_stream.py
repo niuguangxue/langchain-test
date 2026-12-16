@@ -15,7 +15,10 @@ from langchain.messages import HumanMessage, AIMessageChunk
 
 @tool
 def get_weather(city: str) -> str:
-    """Get weather information for a given city."""
+    """Get weather information for a given city.
+    args:
+        city: 城市名，小写英文
+    """
     data = {
         "beijing": "晴，最高 21°C",
         "北京": "晴，最高 21°C",
@@ -42,7 +45,7 @@ def main():
     agent = create_agent(
         model=build_llm(),
         tools=[get_weather],
-        system_prompt="你是个简洁的助手。",
+        system_prompt="你是个简洁的助手。", #不必每次都写系统提示词了，固定在创建时期就可以了
     )
 
     # 关键就这一行：invoke 换成 stream，返回值从"最终结果"变成"生成器"
